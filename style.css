@@ -1,0 +1,58 @@
+body {
+    background-color: #e6e6e6;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+.topo {
+    background-color: #00F;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+.topo h1 {
+    margin-bottom: 5px;
+}
+.menu {
+    text-align: center;
+    background-color: #d1d1d1;
+    padding: 10px;
+    font-weight: bold;
+}
+.menu a {
+    color: #00F;
+    text-decoration: none;
+    margin: 0 10px;
+}
+.menu a:hover {
+    text-decoration: underline;
+}
+.principal {
+    width: 500px;
+    background-color: #fff;
+    margin: 30px auto;
+    padding: 20px;
+    border: 2px solid black;
+}
+h2 {
+    color: #00F;
+    border-bottom: 1px dashed gray;
+    padding-bottom: 5px;
+}
+input {
+    width: 95%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid gray;
+}
+button {
+    background-color: #0F0;
+    color: #fff;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:hover {
+    background-color: #0F0;
+}
