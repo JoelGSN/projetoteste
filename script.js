@@ -14,6 +14,11 @@ const dadospd = document.getElementById("lista-produto")
  function cadcliente() {
     if (nomec.value.trim() && email.value.trim() && telefone.value.trim()) {
         if (/^\d{11}$/.test(telefone.value)) {
+
+            if(emailc.value.includes("@") && emailc.value.includes(".") ){
+
+            
+
             let rpt = false
             for (let r of clientes) {
                 if (r.nomecliente == nomec.value) {
@@ -43,6 +48,14 @@ const dadospd = document.getElementById("lista-produto")
                     listarcl()
                  }
             }
+
+
+        }else{
+            alert('E-mail não é válido')
+        }
+
+
+
         } else {
             alert('telefone só pode ter números e com 11 dígitos')
         }
