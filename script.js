@@ -3,19 +3,15 @@ const emailc = document.getElementById('email')
 const tel = document.getElementById('telefone')
 const clientes = JSON.parse(localStorage.getItem("clientes")) || []
 const dadoscl = document.getElementById("lista-cliente")
-
-const nomep = document.getElementById('nomeproduto')
+ const nomep = document.getElementById('nomeproduto')
 const pr = document.getElementById('preco')
 const qtd = document.getElementById('quantidade')
 const produtos = JSON.parse(localStorage.getItem("produtos")) || []
 const dadospd = document.getElementById("lista-produto")
-
-
-
  function cadcliente() {
     if (nomec.value.trim() && email.value.trim() && telefone.value.trim()) {
         if (/^\d{11}$/.test(telefone.value)) {
-             let rpt = false
+            let rpt = false
             for (let r of clientes) {
                 if (r.nomecliente == nomec.value) {
                     rpt = true;
@@ -24,28 +20,38 @@ const dadospd = document.getElementById("lista-produto")
                 }
             }
             if (!rpt) {
-                 const cliente = {
-                    nomecliente: nomec.value,
-                    email: emailc.value,
-                    telefone: tel.value
+                 let rpttel = false
+                for (let t of clientes) {
+                    if (t.telefone == tel.value) {
+                        rpttel = true;
+                        alert('Telefone já cadastrado')
+                        return
+                    }
                 }
-                clientes.push(cliente)
-                localStorage.setItem("clientes", JSON.stringify(clientes))
-                alert(cliente.nomecliente + " Cadastro Efetuado com sucesso")
-                listarcl()
+                if (!rpttel) {
+                     const cliente = {
+                        nomecliente: nomec.value,
+                        email: emailc.value,
+                        telefone: tel.value
+                    }
+                    clientes.push(cliente)
+                    localStorage.setItem("clientes", JSON.stringify(clientes))
+                    alert(cliente.nomecliente + " Cadastro Efetuado com sucesso")
+                    listarcl()
+                 }
             }
-         } else {
+        } else {
             alert('telefone só pode ter números e com 11 dígitos')
         }
-     } else (
+    } else (
         alert("campos não podem ser vazios")
     )
 }
- function cadproduto() {
+function cadproduto() {
     if (nomep.value.trim() && pr.value.trim() && qtd.value.trim()) {
         if (preco.value > 0) {
-             if (quantidade.value > 0) {
-                 let rpt = false
+            if (quantidade.value > 0) {
+                let rpt = false
                 for (let r of produtos) {
                     if (r.nomeproduto == nomep.value) {
                         rpt = true;
@@ -64,33 +70,33 @@ const dadospd = document.getElementById("lista-produto")
                     alert(produto.nomeproduto + " Cadastro Efetuado com sucesso")
                     listarpd()
                 }
-             } else {
+            } else {
                 alert('preço tem que ser maior que 0')
             }
-         } else {
+        } else {
             alert('Preco tem que ser maior que 0.')
         }
-     } else {
+    } else {
         alert("campos não podem ser vazios")
     }
 }
- function listar() {
+function listar() {
     if (nomec) {
-        console.log("tela cliente");
+        // console.log("tela cliente");
         listarcl()
     } else {
-        console.log("tela produto");
+        // console.log("tela produto");
         listarpd()
     }
 }
 listar();
- function listarcl() {
+function listarcl() {
     dadoscl.innerHTML = '<== Cadastrados ==>'
     for (let cliente of clientes) {
         dadoscl.innerHTML += `<p>Nome: ${cliente.nomecliente} || CPF: ${cliente.email} || Telefone: ${cliente.telefone}</p>`
     }
 }
- function listarpd() {
+function listarpd() {
     dadospd.innerHTML = '<== Cadastrados ==>'
     for (let produto of produtos) {
         dadospd.innerHTML += `<p>Produto: ${produto.nomeproduto} || Preco: ${produto.preco} || Quantidade: ${produto.quantidade}</p>`
