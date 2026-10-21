@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <title>Cadastro de Clientes</title>
     <link rel="stylesheet" href="style.css">
-</head>
+    <script src="script.js" defer></script>
+ </head>
 <body>
     <div class="topo">
         <h1>Loja do Fulano</h1>
@@ -18,15 +19,15 @@
             <h2>Cadastrar Cliente</h2>      
             <form>
                 <label>Nome do Cliente:</label><br>
-                <input type="text"><br><br>
+                <input id="nomecliente" type="text"><br><br>
                 <label>E-mail:</label><br>
-                <input type="text"><br><br>
+                <input id="email" type="email"><br><br>
                 <label>Telefone:</label><br>
-                <input type="text"><br><br>
-                <button onclick="">Salvar Cliente</button>
-            </form>
+                <input id="telefone" type="number"  maxlength="11" min="1"><br><br>
+                <button onclick="cadcliente()">Salvar Cliente</button>
+             </form>
         </div>
     </div>
-    <div class="principal" id="lista-cliente"></div>
+     <div class="principal" id="lista-cliente"></div>
 </body>
 </html>

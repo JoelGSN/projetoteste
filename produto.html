@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Cadastro de Produtos</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
     <div class="topo">
@@ -18,12 +19,14 @@
             <h2>Cadastrar Produto</h2>
             <form>
                 <label>Nome do Produto:</label><br>
-                <input type="text"><br><br>
+                <input id="nomeproduto" type="text"><br><br>
                 <label>Preço (R$):</label><br>
-                <input type="text"><br><br>
+                <input id="preco" type="number" step="any" min="1" ><br><br>
                 <label>Quantidade:</label><br>
-                <input type="text"><br><br>
-                <button onclick="">Salvar Produto</button>
+                <input id="quantidade" type="number" min="1" ><br><br>
+                <button onclick="cadproduto()">Salvar Produto</button>
+                 <div id="dadospd">
+                 </div>
             </form>
         </div>
     </div>
