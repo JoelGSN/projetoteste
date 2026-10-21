@@ -3,11 +3,14 @@ const emailc = document.getElementById('email')
 const tel = document.getElementById('telefone')
 const clientes = JSON.parse(localStorage.getItem("clientes")) || []
 const dadoscl = document.getElementById("lista-cliente")
- const nomep = document.getElementById('nomeproduto')
+
+const nomep = document.getElementById('nomeproduto')
 const pr = document.getElementById('preco')
 const qtd = document.getElementById('quantidade')
 const produtos = JSON.parse(localStorage.getItem("produtos")) || []
 const dadospd = document.getElementById("lista-produto")
+
+
  function cadcliente() {
     if (nomec.value.trim() && email.value.trim() && telefone.value.trim()) {
         if (/^\d{11}$/.test(telefone.value)) {
