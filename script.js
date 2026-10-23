@@ -118,3 +118,42 @@ function listarpd() {
         dadospd.innerHTML += `<p>Produto: ${produto.nomeproduto} || Preco: ${produto.preco} || Quantidade: ${produto.quantidade}</p>`
     }
 }  
+
+function vender() {
+    let produto = -1, cliente = false
+    console.log(nome_produto.value.toUpperCase())
+    for (let [indice, p] of produtos.entries()) {
+        console.log(indice + p.nome)
+        if (p.nome.toUpperCase() == nome_produto.value.toUpperCase())
+            produto = indice
+    }
+    console.log(produto)
+    for (let c of clientes) {
+        if (c.email.toUpperCase().trim() == email_cliente.value.trim().toUpperCase())
+            cliente = true
+    }
+    if (produto != -1 && cliente) {
+        if (produtos[produto].quantidade > 0) {
+            produtos[produto].quantidade--
+            localStorage.setItem("produtos", JSON.stringify(produtos))
+            const venda = {
+                cliente: email_cliente.value,
+                produto: nome_produto.value
+            }
+            vendas.push(venda);
+            localStorage.setItem("vendas", JSON.stringify(vendas))
+            alert(`Produto ${nome_produto.value} vendido com sucesso.`)
+        }
+    }else
+        alert("Produto ou Cliente não encontrados.")
+}
+function listar() {
+    if (nome_cliente)
+        listar_cliente();
+    else if(preco_produto)
+        listar_produto();
+}
+
+
+
+listar()

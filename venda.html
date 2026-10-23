@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Produtos</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="topo">
+        <h1>Loja do Fulano</h1>
+    </div>
+    <div class="menu">
+        <a href="cliente.html">Clientes</a> | 
+        <a href="produto.html" >Produtos</a>
+        <a href="venda.html" class="ativo">Vendas</a>
+    </div>
+    <div class="principal">
+        <div class="formulario-produto">
+            <h2>Cadastrar Produto</h2>
+            <form>
+                <label>Nome do Produto:</label><br>
+                <input id="nomeproduto" type="text"><br><br>
+                <label>Preço (R$):</label><br>
+                <input id="preco" type="number" step="any" min="1" ><br><br>
+                <label>Quantidade:</label><br>
+                <input id="quantidade" type="number" min="1" ><br><br>
+                <button onclick="cadproduto()">Salvar Produto</button>
+                 <div id="dadospd">
+                 </div>
+            </form>
+        </div>
+    </div>
+    <div class="principal" id="lista-produto"></div>
+</body>
+</html>
